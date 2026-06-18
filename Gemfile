@@ -38,7 +38,7 @@ gem "hubspot-api-client", "~> 20.0"
 gem "dotenv-rails", groups: %i[development test]
 gem "faraday", "~> 2.0"
 gem "nokogiri", "~> 1.16"
-gem "sidekiq", "~> 7.3", ">= 7.3.10"
+gem "sidekiq", "~> 8.0"
 gem "connection_pool", "< 3"
 
 group :development, :test do
