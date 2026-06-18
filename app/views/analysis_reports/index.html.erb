@@ -1,0 +1,43 @@
+<div class="container">
+  <header>
+    <h1>PRISM</h1>
+    <p class="tagline">Performance Review & Intelligence System for Marketing</p>
+  </header>
+
+  <div class="actions">
+    <%= link_to "Run New Analysis", new_analysis_report_path, class: "btn btn-primary" %>
+  </div>
+
+  <h2>Recent Analyses</h2>
+
+  <% if @reports.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Status</th>
+          <th>Lookback</th>
+          <th>Recommendations</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @reports.each do |report| %>
+          <tr>
+            <td>#<%= report.id %></td>
+            <td><%= report.customer_id %></td>
+            <td><span class="status status-<%= report.status %>"><%= report.status %></span></td>
+            <td><%= report.lookback_days %> days</td>
+            <td><%= report.recommendations.count %></td>
+            <td><%= report.created_at.strftime("%b %d, %Y %H:%M") %></td>
+            <td><%= link_to "View", report %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No analyses yet. <%= link_to "Run your first analysis", new_analysis_report_path %>.</p>
+  <% end %>
+</div>

@@ -1,0 +1,21 @@
+<div class="container">
+  <header>
+    <h1>Run New Analysis</h1>
+  </header>
+
+  <%= link_to "← Back", analysis_reports_path %>
+
+  <%= form_with url: analysis_reports_path, method: :post, local: true do |f| %>
+    <div class="field">
+      <label>Google Ads Customer ID</label>
+      <input type="text" name="customer_id" value="<%= @report.customer_id %>" required>
+    </div>
+
+    <div class="field">
+      <label>Lookback Period (days)</label>
+      <input type="number" name="lookback_days" value="<%= @report.lookback_days %>" min="7" max="90">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Start Analysis</button>
+  <% end %>
+</div>

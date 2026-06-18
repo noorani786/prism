@@ -1,0 +1,25 @@
+default: &default
+  lookback_days: <%= ENV.fetch("ANALYSIS_LOOKBACK_DAYS", 30) %>
+  min_impressions_threshold: <%= ENV.fetch("MIN_IMPRESSIONS_THRESHOLD", 100) %>
+  company_name: <%= ENV.fetch("COMPANY_NAME", "") %>
+  company_website: <%= ENV.fetch("COMPANY_WEBSITE", "") %>
+  company_industry: <%= ENV.fetch("COMPANY_INDUSTRY", "saas") %>
+  google_ads:
+    customer_id: <%= ENV.fetch("GOOGLE_ADS_CUSTOMER_ID", nil) %>
+    login_customer_id: <%= ENV.fetch("GOOGLE_ADS_LOGIN_CUSTOMER_ID", nil) %>
+  hubspot:
+    subscription_status_property: <%= ENV.fetch("HUBSPOT_SUBSCRIPTION_STATUS_PROPERTY", "subscription_status") %>
+    subscription_start_property: <%= ENV.fetch("HUBSPOT_SUBSCRIPTION_START_PROPERTY", "subscription_start_date") %>
+    subscription_end_property: <%= ENV.fetch("HUBSPOT_SUBSCRIPTION_END_PROPERTY", "subscription_end_date") %>
+    utm_campaign_property: <%= ENV.fetch("HUBSPOT_UTM_CAMPAIGN_PROPERTY", "utm_campaign") %>
+    utm_source_property: <%= ENV.fetch("HUBSPOT_UTM_SOURCE_PROPERTY", "utm_source") %>
+    lifetime_value_property: <%= ENV.fetch("HUBSPOT_LIFETIME_VALUE_PROPERTY", "lifetime_value") %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

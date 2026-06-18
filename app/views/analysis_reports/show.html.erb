@@ -1,0 +1,61 @@
+<div class="container">
+  <header>
+    <h1>Analysis Report #<%= @report.id %></h1>
+    <p>Customer <%= @report.customer_id %> · <%= @report.lookback_days %> day lookback · <span class="status status-<%= @report.status %>"><%= @report.status %></span></p>
+  </header>
+
+  <%= link_to "← Back to reports", analysis_reports_path %>
+
+  <% if @report.failed? %>
+    <div class="alert alert-error">
+      <strong>Analysis failed:</strong> <%= @report.error_message %>
+    </div>
+  <% end %>
+
+  <% if @report.completed? %>
+    <section class="summary-cards">
+      <div class="card">
+        <h3>Ad Spend</h3>
+        <p class="metric">$<%= number_with_delimiter(@report.summary["account_spend"]) %></p>
+      </div>
+      <div class="card">
+        <h3>Conversions</h3>
+        <p class="metric"><%= @report.summary["account_conversions"] %></p>
+      </div>
+      <div class="card">
+        <h3>Lead → Sub Rate</h3>
+        <p class="metric"><%= @report.summary["lead_to_sub_rate"] %>%</p>
+      </div>
+      <div class="card">
+        <h3>Recommendations</h3>
+        <p class="metric"><%= @report.summary["total_recommendations"] %></p>
+        <small><%= @report.summary["high_priority_count"] %> high priority</small>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recommendations</h2>
+      <% @recommendations.group_by(&:category).each do |category, recs| %>
+        <h3><%= category.titleize %></h3>
+        <% recs.each do |rec| %>
+          <div class="recommendation priority-<%= rec.priority %>">
+            <div class="rec-header">
+              <span class="badge badge-<%= rec.priority %>"><%= rec.priority %></span>
+              <strong><%= rec.title %></strong>
+            </div>
+            <p><%= rec.description %></p>
+            <% if rec.suggested_actions.any? %>
+              <ul>
+                <% rec.suggested_actions.each do |action| %>
+                  <li><%= action %></li>
+                <% end %>
+              </ul>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </section>
+  <% elsif @report.running? || @report.pending? %>
+    <p>Analysis in progress… refresh the page in a moment.</p>
+  <% end %>
+</div>
