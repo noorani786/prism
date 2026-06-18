@@ -37,7 +37,7 @@ gem "google-ads-googleads", "~> 41.0"
 gem "hubspot-api-client", "~> 20.0"
 gem "dotenv-rails", groups: %i[development test]
 gem "faraday", "~> 2.0"
-gem "nokogiri", "~> 1.16"
+gem "nokogiri", "~> 1.19"
 gem "sidekiq", "~> 7.3", ">= 7.3.10"
 gem "connection_pool", "< 3"
 
