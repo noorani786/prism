@@ -33,7 +33,7 @@ gem "thruster", require: false
 # gem "image_processing", "~> 1.2"
 
 # PRISM — Google Ads analyzer integrations
-gem "google-ads-googleads", "~> 41.0"
+gem "google-ads-googleads", "~> 43.0"
 gem "hubspot-api-client", "~> 20.0"
 gem "dotenv-rails", groups: %i[development test]
 gem "faraday", "~> 2.0"
